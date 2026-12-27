@@ -62,9 +62,17 @@ jobs:
         run: |
           if [ -d test ]; then flutter test; else echo "No Dart tests yet — skipping."; fi
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # The rules tests boot the Firestore and Storage emulators
+      # through the Firebase CLI. Emulators only: nothing here
+      # signs in to, or deploys to, a real project.
       - name: Cloud Functions rules tests
         working-directory: flutter_app/functions
         run: |
+          npm install -g firebase-tools@15.36.0
           npm ci
           npm test
 
@@ -96,6 +104,33 @@ jobs:
             echo "::error::lib/firebase_options.dart is missing. Add the FIREBASE_OPTIONS_DART secret (repo Settings > Secrets and variables > Actions) with the file contents from your Mac."
             exit 1
           fi
+
+      # The real google-services.json is git-ignored. This job only
+      # checks that the app compiles and the APK is never shipped,
+      # so the Gradle plugin gets a placeholder with no real keys.
+      - name: Write placeholder google-services.json
+        run: |
+          cat > android/app/google-services.json <<'JSON'
+          {
+            "project_info": {
+              "project_number": "000000000000",
+              "project_id": "ci-placeholder",
+              "storage_bucket": "ci-placeholder.appspot.com"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+                  "android_client_info": { "package_name": "com.example.dyadespace" }
+                },
+                "oauth_client": [],
+                "api_key": [{ "current_key": "ci-placeholder" }],
+                "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+              }
+            ],
+            "configuration_version": "1"
+          }
+          JSON
 
       - run: flutter pub get
       - run: flutter build apk --release
