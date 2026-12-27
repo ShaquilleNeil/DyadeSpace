@@ -16,9 +16,11 @@ end-of-day report at 6 PM.
 - **`flutter_app/`** — the current app (v2): Flutter + Firebase crew
   management app. See [`flutter_app/README.md`](flutter_app/README.md)
   for features, setup, and project structure.
-- **`app/`** — the original Android app (Kotlin + Jetpack Compose,
-  Supabase), kept for history. It is no longer developed.
-- **`app.zip`** — an archived build of the original app, kept for history.
+- **`.github/workflows/ci.yml`**: CI that analyzes, tests, and builds the
+  Flutter app and Cloud Functions on every push and pull request.
+
+The original Android prototype (Kotlin + Jetpack Compose, Supabase) has been
+retired. It is still in this repo's git history if you need it.
 
 ## Screenshots
 
