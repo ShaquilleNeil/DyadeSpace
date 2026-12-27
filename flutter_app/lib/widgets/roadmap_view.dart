@@ -187,14 +187,14 @@ class _RoadmapViewState extends ConsumerState<RoadmapView> {
                 }),
                 onStart: () async {
                   await service.startStage(stage.id);
-                  if (mounted) {
+                  if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text(s.stageStarted)));
                   }
                 },
                 onSkip: () async {
                   await service.skipStage(stage.id);
-                  if (mounted) {
+                  if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text(s.stageSkipped)));
                   }
@@ -264,7 +264,7 @@ class _RoadmapViewState extends ConsumerState<RoadmapView> {
     );
     if (ok != true || !mounted) return;
     await ref.read(stageServiceProvider).deleteStage(stage.id);
-    if (mounted) {
+    if (context.mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(s.stageDeleted)));
     }
@@ -300,7 +300,7 @@ class _RoadmapViewState extends ConsumerState<RoadmapView> {
     );
     if (ok != true || !mounted) return;
     await ref.read(taskServiceProvider).deleteTask(task.id);
-    if (mounted) {
+    if (context.mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(s.taskDeleted)));
     }
@@ -337,7 +337,7 @@ class _RoadmapViewState extends ConsumerState<RoadmapView> {
     await ref
         .read(stageServiceProvider)
         .deleteRoadmap(widget.siteId, unitId: widget.unitId);
-    if (mounted) {
+    if (context.mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(s.roadmapDeleted)));
     }
@@ -583,7 +583,7 @@ class _RoadmapViewState extends ConsumerState<RoadmapView> {
         stageId: stageId,
       ));
     }
-    if (mounted) {
+    if (context.mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(s.stageAdded)));
     }

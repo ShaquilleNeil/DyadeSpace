@@ -8,6 +8,7 @@
 /// UTC-4 (EDT) in summer: DST runs from the second Sunday of
 /// March at 07:00 UTC to the first Sunday of November at
 /// 06:00 UTC.
+library;
 
 /// The UTC offset in minutes for Toronto at this UTC instant.
 int torontoOffsetMinutes(DateTime utcInstant) {

@@ -169,13 +169,13 @@ void main() {
         (tester) async {
       var selected = <String>{};
       await pumpPicker(tester, selected, (next) => selected = next);
-      await tester.enterText(find.byType(TextField), 'shaq');
+      await tester.enterText(find.byType(TextField), 'alex');
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('assignee-u1')));
       expect(selected, {'u1'});
       // Re-pump with the new selection, then search for the second.
       await pumpPicker(tester, selected, (next) => selected = next);
-      await tester.enterText(find.byType(TextField), 'rol');
+      await tester.enterText(find.byType(TextField), 'sam');
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('assignee-u2')));
       expect(selected, {'u1', 'u2'});
@@ -184,7 +184,7 @@ void main() {
     testWidgets('search results exclude already-selected people',
         (tester) async {
       await pumpPicker(tester, {'u1'}, (_) {});
-      await tester.enterText(find.byType(TextField), 'shaq');
+      await tester.enterText(find.byType(TextField), 'alex');
       await tester.pump();
       expect(find.byKey(const ValueKey('assignee-u1')), findsNothing);
       expect(find.text('Alex Morgan · Admin'), findsNothing);
@@ -215,7 +215,7 @@ void main() {
 
     testWidgets('typing in search narrows the list by name', (tester) async {
       await pumpPicker(tester, {}, (_) {});
-      await tester.enterText(find.byType(TextField), 'rol');
+      await tester.enterText(find.byType(TextField), 'sam');
       await tester.pump();
       expect(find.text('Sam Neil · Admin'), findsOneWidget);
       expect(find.text('Alex Morgan · Admin'), findsNothing);
@@ -224,7 +224,7 @@ void main() {
 
     testWidgets('search is case-insensitive', (tester) async {
       await pumpPicker(tester, {}, (_) {});
-      await tester.enterText(find.byType(TextField), 'SHAQ');
+      await tester.enterText(find.byType(TextField), 'ALEX');
       await tester.pump();
       expect(find.text('Alex Morgan · Admin'), findsOneWidget);
       expect(find.text('Sam Neil · Admin'), findsNothing);
@@ -233,7 +233,7 @@ void main() {
     testWidgets('clearing the search hides the list entirely',
         (tester) async {
       await pumpPicker(tester, {}, (_) {});
-      await tester.enterText(find.byType(TextField), 'rol');
+      await tester.enterText(find.byType(TextField), 'sam');
       await tester.pump();
       expect(find.text('Sam Neil · Admin'), findsOneWidget);
       await tester.enterText(find.byType(TextField), '');
@@ -246,7 +246,7 @@ void main() {
     testWidgets('tapping a search result adds their pill', (tester) async {
       var selected = <String>{};
       await pumpPicker(tester, selected, (next) => selected = next);
-      await tester.enterText(find.byType(TextField), 'shaq');
+      await tester.enterText(find.byType(TextField), 'alex');
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('assignee-u1')));
       expect(selected, {'u1'});
@@ -260,7 +260,7 @@ void main() {
         (tester) async {
       var selected = <String>{};
       await pumpPicker(tester, selected, (next) => selected = next);
-      await tester.enterText(find.byType(TextField), 'shaq');
+      await tester.enterText(find.byType(TextField), 'alex');
       await tester.pump();
       expect(find.text('Alex Morgan · Admin'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('assignee-u1')));
@@ -272,7 +272,7 @@ void main() {
 
     testWidgets('losing focus closes the dropdown', (tester) async {
       await pumpPicker(tester, {}, (_) {});
-      await tester.enterText(find.byType(TextField), 'rol');
+      await tester.enterText(find.byType(TextField), 'sam');
       await tester.pump();
       expect(find.text('Sam Neil · Admin'), findsOneWidget);
       FocusManager.instance.primaryFocus?.unfocus();
@@ -285,7 +285,7 @@ void main() {
         (tester) async {
       await pumpPicker(tester, {}, (_) {});
       final before = tester.getTopLeft(find.text(strings.unassigned));
-      await tester.enterText(find.byType(TextField), 'rol');
+      await tester.enterText(find.byType(TextField), 'sam');
       await tester.pump();
       expect(find.text('Sam Neil · Admin'), findsOneWidget);
       final after = tester.getTopLeft(find.text(strings.unassigned));

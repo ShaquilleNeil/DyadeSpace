@@ -249,6 +249,7 @@ class PeopleScreen extends ConsumerWidget {
       final candidates = (ref.read(allUsersProvider).valueOrNull ?? [])
           .where((u) => u.active && u.id != member.id)
           .toList();
+      if (!context.mounted) return;
       final picked = await showDialog<String>(
         context: context,
         builder: (ctx) => StatefulBuilder(

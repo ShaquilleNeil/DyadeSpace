@@ -161,7 +161,7 @@ Future<void> showSiteEditor(
                       ],
                     ),
                   );
-                  if (saveAnyway != true) return;
+                  if (saveAnyway != true || !ctx.mounted) return;
                 }
                 Navigator.pop(ctx, true);
               },

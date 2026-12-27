@@ -1,4 +1,4 @@
-import 'dart:io' show File, Platform;
+import 'dart:io' show File;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -22,6 +22,8 @@ import 'package:dyadespace/services/location_service.dart';
 import 'package:dyadespace/services/time_entry_service.dart';
 import 'package:dyadespace/theme/app_theme.dart';
 import 'package:dyadespace/widgets/clock_in_button.dart';
+
+import 'helpers/roboto_font.dart';
 
 /// One-tap site switch (Nov 16, 2026): when a worker is
 /// clocked in at site A and is now inside a DIFFERENT site
@@ -135,8 +137,7 @@ void main() {
   // real sans is loaded under the family names google_fonts
   // resolves to — without it every line looks truncated.
   setUpAll(() async {
-    final path =
-        '${Platform.environment['HOME']}/flutter/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf';
+    final path = robotoFontPath();
     final bytes = await File(path).readAsBytes();
     final data = ByteData.view(
         bytes.buffer, bytes.offsetInBytes, bytes.lengthInBytes);

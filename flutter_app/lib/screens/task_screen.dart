@@ -1611,14 +1611,14 @@ class _TaskScreenState extends ConsumerState<TaskScreen> {
                         final service = ref.read(taskServiceProvider);
                         if (live.status == TaskStatus.paused) {
                           await service.resumeTask(live);
-                          if (mounted) {
+                          if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(content: Text(s.taskResumed)),
                             );
                           }
                         } else {
                           await service.pauseTask(live);
-                          if (mounted) {
+                          if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(content: Text(s.taskPaused)),
                             );

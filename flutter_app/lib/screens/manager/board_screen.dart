@@ -25,6 +25,7 @@ import '../../widgets/run_progress_bar.dart';
 import '../../widgets/section_label.dart';
 import '../../widgets/site_header.dart';
 import '../../widgets/skeleton_card.dart';
+import '../../widgets/status_indicator.dart';
 import '../../widgets/task_card.dart';
 import '../../widgets/task_chain.dart';
 import 'run_builder_screen.dart';

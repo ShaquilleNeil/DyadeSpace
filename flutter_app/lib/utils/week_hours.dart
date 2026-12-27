@@ -66,7 +66,11 @@ String torontoDateStr(DateTime instant) => _dateStr(torontoWallTime(instant));
 /// The UTC instant of midnight Toronto on the Toronto wall
 /// date [wallDate] (a naive Toronto date, e.g. a week start).
 DateTime torontoMidnightUtc(DateTime wallDate) {
-  final midnight = DateTime(wallDate.year, wallDate.month, wallDate.day);
+  // Built in UTC: a plain DateTime() would be midnight in the
+  // DEVICE's timezone, shifting every day/week boundary by the
+  // device's own offset (5 h late on a phone in Toronto).
+  final midnight =
+      DateTime.utc(wallDate.year, wallDate.month, wallDate.day);
   // EST guess first (UTC-5); if that instant is actually in
   // DST, midnight was UTC-4.
   final estGuess = midnight.add(const Duration(hours: 5));

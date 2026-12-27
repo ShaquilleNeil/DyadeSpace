@@ -540,7 +540,7 @@ class _RunBuilderScreenState extends ConsumerState<RunBuilderScreen> {
         if (requestIds.contains(request.id) &&
             request.status == MaterialRequestStatus.approved) {
           await syncRequest(
-              request, () => service.markOnRun(request, savedRunId));
+              request, () => service.markOnRun(request, savedRunId!));
         }
       }
     }

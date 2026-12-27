@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:io' show File, Platform;
+import 'dart:io' show File;
 
 import 'package:dyadespace/l10n/app_strings.dart';
 import 'package:dyadespace/models/app_user.dart';
@@ -21,6 +21,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import 'helpers/roboto_font.dart';
+
 /// Widget tests for the material-requests tabs + delete:
 /// the Requests tab shows only requests awaiting a decision,
 /// the History tab shows everything decided, approving moves
@@ -41,8 +43,7 @@ void main() {
     // Same font setup as week_hours_visits_widgets_test.dart:
     // widget tests fall back to Ahem unless a real sans is
     // loaded, and the card header row overflows with it.
-    final path =
-        '${Platform.environment['HOME']}/flutter/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf';
+    final path = robotoFontPath();
     final bytes = await File(path).readAsBytes();
     final data = ByteData.view(bytes.buffer, bytes.offsetInBytes);
     for (final family in [
