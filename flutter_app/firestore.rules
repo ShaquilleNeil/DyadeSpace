@@ -319,6 +319,11 @@ service cloud.firestore {
         && request.resource.data.userId == request.auth.uid
         && request.resource.data.clockInAt is timestamp
         && request.resource.data.clockInAt <= request.time
+        // queuedAt may never be in the future, whichever time
+        // window below accepts the entry.
+        && (!('queuedAt' in request.resource.data)
+          || (request.resource.data.queuedAt is timestamp
+            && request.resource.data.queuedAt <= request.time))
         && (request.resource.data.clockInAt >= request.time - duration.value(10, 'm')
           || (('queuedAt' in request.resource.data)
             && request.resource.data.queuedAt is timestamp
@@ -483,9 +488,14 @@ service cloud.firestore {
               'blockedReason', 'blockedNote',
               'photoUrls', 'photoPending',
             ])) ||
+        // hasAll as well as hasOnly: an EMPTY change set passes
+        // hasOnly on its own, which let any member write a no-op
+        // to a task that is not theirs.
         (isMember() &&
          request.resource.data.diff(resource.data)
-           .affectedKeys().hasOnly(['materialsOnSite']));
+           .affectedKeys().hasOnly(['materialsOnSite']) &&
+         request.resource.data.diff(resource.data)
+           .affectedKeys().hasAll(['materialsOnSite']));
 
       // --- Task updates: the crew conversation on a task
       // (notes + photos posted from the detail screen). Any
