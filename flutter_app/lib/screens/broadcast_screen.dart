@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -91,6 +89,7 @@ class _BroadcastScreenState extends ConsumerState<BroadcastScreen> {
       return;
     }
     if (file == null || !mounted) return;
+    final picked = file;
     if (kIsWeb) {
       // Web: the picker returns a blob URL, not a local file —
       // File() cannot read it. Read the bytes (works on both
@@ -100,11 +99,11 @@ class _BroadcastScreenState extends ConsumerState<BroadcastScreen> {
       if (!mounted) return;
       setState(() {
         _attachment = (
-          path: file.path,
+          path: picked.path,
           mediaType: mediaType,
           durationSeconds: null,
           bytes: bytes,
-          filename: file.name,
+          filename: picked.name,
         );
       });
       return;
@@ -114,7 +113,7 @@ class _BroadcastScreenState extends ConsumerState<BroadcastScreen> {
         : null;
     setState(() {
       _attachment = (
-        path: file.path,
+        path: picked.path,
         mediaType: mediaType,
         durationSeconds: duration,
         bytes: null,

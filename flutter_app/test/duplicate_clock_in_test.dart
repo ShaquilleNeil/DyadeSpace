@@ -453,8 +453,9 @@ void main() {
       final entries = _DelayedFakeEntries();
       final service = AutoClockService(
         db: fake,
+        // Standing at the site seeded above, inside its fence.
         location: _FixedLocation(
-          const PositionFix(lat: 45.6, lng: -73.6),
+          const PositionFix(lat: 45.0400, lng: -73.0000),
         ),
         entries: entries,
         visits: _NoopVisits(),
@@ -491,7 +492,7 @@ void main() {
       );
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
-      expect(find.text('SN'), findsOneWidget);
+      expect(find.text('AM'), findsOneWidget);
     });
   });
 }

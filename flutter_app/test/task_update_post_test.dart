@@ -8,7 +8,6 @@ import 'dart:io'
         HttpClientResponse,
         HttpClientResponseCompressionState,
         HttpOverrides,
-        Platform,
         SecurityContext;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -35,6 +34,8 @@ import 'package:dyadespace/services/photo_queue_service.dart';
 import 'package:dyadespace/services/photo_service.dart';
 import 'package:dyadespace/services/task_service.dart';
 import 'package:dyadespace/theme/app_theme.dart';
+
+import 'helpers/roboto_font.dart';
 
 /// Task-update posts (Nov 16, 2026): a photo + text post must
 /// show on the task at once — as a pending row while its photo
@@ -354,8 +355,7 @@ void main() {
   // real sans is loaded under the family names google_fonts
   // resolves to — without it every line looks truncated.
   setUpAll(() async {
-    final path =
-        '${Platform.environment['HOME']}/flutter/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf';
+    final path = robotoFontPath();
     final bytes = await File(path).readAsBytes();
     final data = ByteData.view(
         bytes.buffer, bytes.offsetInBytes, bytes.lengthInBytes);

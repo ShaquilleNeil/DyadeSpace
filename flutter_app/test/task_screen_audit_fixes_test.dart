@@ -9,7 +9,6 @@ import 'dart:io'
         HttpClientResponse,
         HttpClientResponseCompressionState,
         HttpOverrides,
-        Platform,
         SecurityContext;
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter/material.dart';
@@ -37,6 +36,8 @@ import 'package:dyadespace/services/photo_queue_service.dart';
 import 'package:dyadespace/services/photo_service.dart';
 import 'package:dyadespace/services/task_service.dart';
 import 'package:dyadespace/theme/app_theme.dart';
+
+import 'helpers/roboto_font.dart';
 
 /// Audit fixes, Nov 21 2026 (P0-7, P0-8 + the task_screen P1/P2
 /// items): the photo queue must never wedge behind one dead
@@ -401,8 +402,7 @@ Future<void> _tapSave(WidgetTester tester) async {
 
 void main() {
   setUpAll(() async {
-    final path =
-        '${Platform.environment['HOME']}/flutter/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf';
+    final path = robotoFontPath();
     final bytes = await File(path).readAsBytes();
     final data = ByteData.view(
         bytes.buffer, bytes.offsetInBytes, bytes.lengthInBytes);

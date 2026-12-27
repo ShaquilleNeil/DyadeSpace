@@ -1,4 +1,4 @@
-import 'dart:io' show File, Platform;
+import 'dart:io' show File;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -24,6 +24,8 @@ import 'package:dyadespace/screens/worker_profile_screen.dart';
 import 'package:dyadespace/services/hours_csv.dart';
 import 'package:dyadespace/theme/app_theme.dart';
 import 'package:dyadespace/utils/week_hours.dart';
+
+import 'helpers/roboto_font.dart';
 
 /// Hours person cards (Nov 15, 2026): the phone Hours screen
 /// is one card per person (Team-style) instead of an inline
@@ -158,8 +160,7 @@ void main() {
   // plain 'Manrope' only as a fallback. The metrics are close
   // enough to Manrope for fit checks.
   setUpAll(() async {
-    final path =
-        '${Platform.environment['HOME']}/flutter/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf';
+    final path = robotoFontPath();
     final bytes = await File(path).readAsBytes();
     final data = ByteData.view(
         bytes.buffer, bytes.offsetInBytes, bytes.lengthInBytes);

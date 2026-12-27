@@ -832,7 +832,7 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     expect(find.text('Edit run'), findsOneWidget);
-    expect(find.text('Delivered'), findsOneWidget);
+    expect(find.text('Mark delivered'), findsOneWidget);
     expect(find.text("I'm here"), findsOneWidget);
     expect(find.text('Delayed 15 min'), findsOneWidget);
     expect(find.text('Delayed 30 min'), findsOneWidget);

@@ -1,4 +1,4 @@
-import 'dart:io' show File, Platform;
+import 'dart:io' show File;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -13,6 +13,8 @@ import 'package:dyadespace/theme/app_theme.dart';
 import 'package:dyadespace/widgets/site_visits_list.dart';
 import 'package:dyadespace/widgets/week_hours_header.dart';
 
+import 'helpers/roboto_font.dart';
+
 /// Widget tests for the week-hours header and the visits list:
 /// the header totals the current week (closed hours + live
 /// time so far, ticking every minute while clocked in), and
@@ -25,8 +27,7 @@ void main() {
     await initializeDateFormatting('en');
     // Same font setup as clock_in_site_switch_test.dart: widget
     // tests fall back to Ahem unless a real sans is loaded.
-    final path =
-        '${Platform.environment['HOME']}/flutter/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf';
+    final path = robotoFontPath();
     final bytes = await File(path).readAsBytes();
     final data = ByteData.view(bytes.buffer, bytes.offsetInBytes);
     for (final family in [
