@@ -21,9 +21,16 @@ on:
   push:
   pull_request:
 
+# The Flutter app lives in flutter_app/; every `run:` step runs from there.
+defaults:
+  run:
+    working-directory: flutter_app
+
 jobs:
   analyze-and-test:
     runs-on: ubuntu-latest
+    env:
+      FIREBASE_OPTIONS_DART: ${{ secrets.FIREBASE_OPTIONS_DART }}
     steps:
       - uses: actions/checkout@v4
 
@@ -38,10 +45,8 @@ jobs:
           channel: stable
 
       - name: Generate lib/firebase_options.dart
-        if: secrets.FIREBASE_OPTIONS_DART != ''
+        if: env.FIREBASE_OPTIONS_DART != ''
         run: printf '%s' "$FIREBASE_OPTIONS_DART" > lib/firebase_options.dart
-        env:
-          FIREBASE_OPTIONS_DART: ${{ secrets.FIREBASE_OPTIONS_DART }}
 
       - name: Check firebase_options.dart exists
         run: |
@@ -58,7 +63,7 @@ jobs:
           if [ -d test ]; then flutter test; else echo "No Dart tests yet — skipping."; fi
 
       - name: Cloud Functions rules tests
-        working-directory: functions
+        working-directory: flutter_app/functions
         run: |
           npm ci
           npm test
@@ -66,6 +71,8 @@ jobs:
   build:
     needs: analyze-and-test
     runs-on: ubuntu-latest
+    env:
+      FIREBASE_OPTIONS_DART: ${{ secrets.FIREBASE_OPTIONS_DART }}
     steps:
       - uses: actions/checkout@v4
 
@@ -80,10 +87,8 @@ jobs:
           channel: stable
 
       - name: Generate lib/firebase_options.dart
-        if: secrets.FIREBASE_OPTIONS_DART != ''
+        if: env.FIREBASE_OPTIONS_DART != ''
         run: printf '%s' "$FIREBASE_OPTIONS_DART" > lib/firebase_options.dart
-        env:
-          FIREBASE_OPTIONS_DART: ${{ secrets.FIREBASE_OPTIONS_DART }}
 
       - name: Check firebase_options.dart exists
         run: |
@@ -100,20 +105,31 @@ jobs:
     # Firestore + Storage + Functions, main branch only, and only
     # once the Firebase service-account secret exists.
     needs: build
-    if: github.ref == 'refs/heads/main' && secrets.FIREBASE_SERVICE_ACCOUNT_DYADESPACE != ''
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      HAS_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DYADESPACE != '' }}
     steps:
+      - name: Skip notice
+        if: env.HAS_SERVICE_ACCOUNT != 'true'
+        working-directory: .
+        run: echo "FIREBASE_SERVICE_ACCOUNT_DYADESPACE is not set — skipping deploy."
+
       - uses: actions/checkout@v4
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
 
       - uses: actions/setup-node@v4
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
         with:
           node-version: "22"
 
       - name: Install functions dependencies
-        working-directory: functions
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+        working-directory: flutter_app/functions
         run: npm ci
 
       - name: Deploy Firestore + Storage + Functions
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
         run: |
           npm install -g firebase-tools@15.36.0
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT_DYADESPACE" > /tmp/service-account.json

@@ -1,21 +1,14 @@
-### Android / Gradle ###
-*.iml
-.gradle/
-build/
-captures/
-.externalNativeBuild/
-.cxx/
+# Repo-level ignores. The Flutter app has its own flutter_app/.gitignore.
 
-### Local config / secrets ###
-local.properties   # <- contains SUPABASE keys
+# Local config / secrets (never commit)
+local.properties
 *.keystore
 *.jks
+.env
+.env.*
 
-### IDE ###
+# OS / editor
 .DS_Store
 .idea/
-*.ipr
-*.iws
-
-### OS/Editor ###
+*.iml
 *.log
